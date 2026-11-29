@@ -1,3 +1,9 @@
 [user]
-    email = thomasoniki@noreply.codeberg.org
-    name = Thomas Oniki
+	email = thomasoniki@noreply.codeberg.org
+	name = Thomas Oniki
+[gpg]
+	format = ssh
+[gpg.ssh]
+	defaultKeyCommand = ssh-add -L
+[commit]
+	gpgSign = true
