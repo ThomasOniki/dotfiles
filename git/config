@@ -7,3 +7,5 @@
 	defaultKeyCommand = ssh-add -L
 [commit]
 	gpgSign = true
+[init]
+	defaultBranch = main
