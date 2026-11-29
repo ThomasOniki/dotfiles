@@ -31,6 +31,8 @@ alias vimhost="v -c 'LiveShareHostStart'"
 
 alias q="builtin exit"
 
+alias withx="WAYLAND_DISPLAY= XDG_SESSION_TYPE=x11"
+
 [[ -n "$NVIM" ]] && function man() {
 	# used for completions
 	if [[ "$*" = --- ]]; then
