@@ -3,12 +3,16 @@ export FZF_DEFAULT_OPTS='--height=80% --layout=reverse --tmux="center,80%,60%"'
 
 fzf_man() {
 	local IFS=" "
+	if [ -x /usr/bin/manpath ]; then
+		local manpath="$(manpath)"
+	else
+		local manpath="$MANPATH:/usr/local/share/man:/usr/share/man"
+	fi
 	local entry=$(
-		manpath |
-			tr '\n' ':' |
+		tr '\n' ':' <<<"$manpath" |
 			sed 's/::*/:/g' |
 			tr ':' '\0' |
-			xargs -0 fd --no-ignore --hidden --type file --full-path --follow '^.*/man([0-9]|3[a-z]*)/[^/]*\.([0-9]|3[a-z]*)(\.gz)?$' |
+			xargs -0 fd --no-ignore --hidden --type file --full-path --follow '^.*/man([0-9]|3[a-z]*)/[^/]*\.([0-9]|3[a-z]*)(\.gz)?$' 2>/dev/null |
 			sed 's/\(.*\)\/\([^/]*\)/\2    \1/' | fzf --query="$*" --preview='entry={}; mandoc "/${entry#*    /}/${entry%%    /*}" | bat --language=man --color=always'
 	)
 
