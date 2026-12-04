@@ -26,7 +26,7 @@ fzf_zoxide_z() {
 }
 fzf_history() {
 	local output
-	output=$(fzf --scheme=history --query="$BUFFER" <"$HISTFILE") || return
+	output=$(sort "$HISTFILE" | uniq | fzf --scheme=history --query="$BUFFER") || return
 	BUFFER=$(sed 's/[ ]*[0-9]*[ ]*//' <<<"$output")
 	CURSOR=${#BUFFER}
 	zle reset-prompt
