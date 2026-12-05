@@ -1,10 +1,8 @@
 local schemes = {
-  ayu = "Shatur/neovim-ayu",
   edge = "sainnhe/edge",
   ["tokyonight-night"] = "folke/tokyonight.nvim",
   kanagawa = "rebelot/kanagawa.nvim",
   onedark = "olimorris/onedarkpro.nvim",
-  nightfox = "EdenEast/nightfox.nvim",
   vscode = "Mofiqul/vscode.nvim",
   ["rose-pine"] = "rose-pine/neovim",
   ["gruvbox-material"] = "sainnhe/gruvbox-material",
