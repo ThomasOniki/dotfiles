@@ -16,3 +16,5 @@ export MANPAGER="nvim -c Man!"
 export BAT_STYLE="plain"
 
 source <(cat "$XDG_CONFIG_HOME"/zsh/profile/*.zsh)
+
+[ -z "$SWAYSOCK" ] && sway 2>/dev/null
