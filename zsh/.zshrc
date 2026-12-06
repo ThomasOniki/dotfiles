@@ -1,5 +1,4 @@
-fastfetch
-tmux attach 2>/dev/null
+[ -n "$SWAYSOCK" ] && tmux attach 2>/dev/null || fastfetch
 
 PROMPT='%(?..%F{red}%B(%?%)%f%b )%~ ❯ '
 HISTFILE="$XDG_STATE_HOME/zsh_history"
