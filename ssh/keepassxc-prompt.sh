@@ -1,7 +1,7 @@
 #!/bin/sh
 
 if [ -x /usr/bin/notify-send ]; then
-	notify-send SSH "$(ps -o args= | tail -n6 | head -n1)"
+	notify-send SSH "$(ps -o pid=P,args= | sed -n "s/^$PPID [ ]*\(.*\)/\1/pg")"
 else
 	osascript -e "display notification \"$(ps $PPID -o args=)\" with title \"SSH\""
 fi
