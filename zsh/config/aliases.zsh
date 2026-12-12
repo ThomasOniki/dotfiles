@@ -19,6 +19,13 @@ gcsr() {
 	gc "$@" --depth=1 --recursive --shallow-submodules
 }
 
+gcp() {
+	git clone "https://codeberg.org/ThomasOniki/$1.git" "$1"
+	cd "$1"
+	git remote set-url origin --push --add "git@codeberg.org:ThomasOniki/$1.git"
+	git remote set-url origin --push --add "git@github.com:ThomasOniki/$1.git"
+}
+
 po() {
 	local output
 	output="$("$@")" && bat <<<"$output"
