@@ -1,5 +1,5 @@
 use_default_toolchain() {
-	export CPPFLAGS="-pipe -Werror"
+	export CPPFLAGS="-pipe"
 	export CFLAGS="-std=c99"
 	export CXXFLAGS="-std=c++23"
 	export OBJCFLAGS="$CFLAGS"
