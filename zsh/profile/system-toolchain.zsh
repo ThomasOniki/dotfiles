@@ -18,4 +18,4 @@ use_clang() {
 	export CC=clang CXX=clang++
 }
 
-command -v gcc >/dev/null && use_gcc || use_clang
+use_clang
