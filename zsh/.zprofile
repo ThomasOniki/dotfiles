@@ -14,6 +14,7 @@ export LESSUTFCHARDEF='E000-F8FF:p,F0000-FFFFD:p,100000-10FFFD:p'
 export PAGER="bat"
 export MANPAGER="nvim -c Man!"
 export BAT_STYLE="plain"
+export BAT_PAGING=always
 
 source <(cat "$XDG_CONFIG_HOME"/zsh/profile/*.zsh)
 
