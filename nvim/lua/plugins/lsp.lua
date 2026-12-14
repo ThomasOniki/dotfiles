@@ -75,6 +75,11 @@ table.insert(spec, {
       end,
       desc = "Toggle LSP inlay hints",
     },
+    {
+      "<leader>lR",
+      "<cmd>lsp restart<cr>",
+      desc = "Restart LSP",
+    },
   },
   dependencies = {
     "rachartier/tiny-code-action.nvim",
