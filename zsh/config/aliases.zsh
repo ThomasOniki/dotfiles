@@ -30,6 +30,19 @@ po() {
 	local output
 	output="$("$@")" && bat <<<"$output"
 }
+
+echroot() {
+	local dirs=("home" "dev" "dev/pts" "proc" "sys")
+	for dir in "${dirs[@]}"; do
+		doas mount -o bind "/$dir" "/opt/gentoo/$dir"
+	done
+	doas chroot /opt/gentoo su - "$USER"
+	sleep 0.1
+	for ((i = ${#dirs[@]}; i > 0; i--)); do
+		doas umount "/opt/gentoo/${dirs[i]}"
+	done
+}
+
 alias ll="po lsd -lAh --color=always --icon=always"
 alias l="lsd -A"
 
