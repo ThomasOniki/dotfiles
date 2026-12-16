@@ -1,4 +1,5 @@
 .zprofile  ~/.zprofile
 .zshrc $XDG_CONFIG_HOME/zsh/.zshrc
+.zlogin $XDG_CONFIG_HOME/zsh/.zlogin
 config $XDG_CONFIG_HOME/zsh/config
 profile $XDG_CONFIG_HOME/zsh/profile

@@ -17,5 +17,3 @@ export BAT_STYLE="plain"
 export BAT_PAGING=always
 
 source <(cat "$XDG_CONFIG_HOME"/zsh/profile/*.zsh)
-
-[ -z "$SWAYSOCK" ] && sway 2>/dev/null
