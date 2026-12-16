@@ -1,4 +1,7 @@
-[ -z "$SSH_AUTH_SOCK" ] && source <(ssh-agent) >/dev/null
+export SSH_AUTH_SOCK="$HOME/.ssh/ssh_auth_sock"
+if [ ! -S "$SSH_AUTH_SOCK" ]; then
+	ssh-agent -a "$SSH_AUTH_SOCK" >/dev/null
+fi
 
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_DATA_HOME="$HOME/.local/share"
