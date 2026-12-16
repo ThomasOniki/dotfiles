@@ -9,6 +9,7 @@ table.insert(spec, {
     session_lens = {
       picker = "fzf",
     },
+    suppressed_dirs = { "~", "/" },
   },
 })
 
