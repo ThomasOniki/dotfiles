@@ -42,7 +42,7 @@
 (deflayer base
   XX           XX       XX       XX       XX       XX       XX       XX       XX       XX       XX       XX       XX
   tab      q        w        f        p        b        XX       j        l        u        y        ;        esc      XX
-  bspc         a        r        s        t        g        XX       m        n        e        i        o        ret      XX
+  bspc         a        r        s        t        g        XX       m        n        e        i        o        ret      @layers
   `            x        c        d        v        z        caps     k        h        ,        .        /        XX
   XX       XX       XX       @sym2    lsft     lmet     XX       XX       spc      @sym1    XX       XX       XX       XX
   XX       XX       XX       ralt                       @nav                       rctl     XX       XX       XX       XX
@@ -69,7 +69,7 @@
 (deflayer nav
   XX           XX       XX       XX       XX       XX       XX       XX       XX       XX       XX       XX       XX
   XX       XX       @tmux-r  @tmux-x  @tmux-c  XX       XX       XX       XX       up       XX       XX       XX       XX
-  a            XX       @tmux-p  @tmux-f  @tmux-n  XX       XX       pgup     left     down     right    pgdn     @layers  XX
+  a            XX       @tmux-p  @tmux-f  @tmux-n  XX       XX       pgup     left     down     right    pgdn     XX       XX
   XX           XX       XX       XX       XX       XX       XX       lrld     XX       XX       XX       XX       XX
   XX       XX       XX       XX       XX       XX       XX       XX       XX       XX       XX       XX       XX       XX
   XX       XX       XX       XX                         XX                         XX       XX       XX       XX       XX
