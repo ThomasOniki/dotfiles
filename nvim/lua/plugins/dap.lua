@@ -122,6 +122,7 @@ table.insert(spec, {
       },
     }
     dap.configurations.cpp = dap.configurations.c
+    dap.configurations.asm = dap.configurations.c
 
     local dapui = require("dapui")
     dapui.setup(opts)
