@@ -31,6 +31,10 @@ po() {
 	output="$("$@")" && bat <<<"$output"
 }
 
+poe() {
+	"$@" 2>&1 | bat
+}
+
 echroot() {
 	local dirs=("home" "dev" "dev/pts" "proc" "sys")
 	for dir in "${dirs[@]}"; do
