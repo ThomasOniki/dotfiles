@@ -46,15 +46,19 @@ cmkmgw() {
 		shift $#
 	fi
 
+	local bin="/usr/lib/llvm-mingw64/bin"
+	local arch="aarch64"
+
 	cmk \
 		"$subdir" "$build_type" \
 		"$flags" \
 		"$link_flags" \
 		-DCMAKE_SYSTEM_NAME=Windows \
-		-DCMAKE_SYSTEM_PROCESSOR=x86_64 \
-		-DCMAKE_C_COMPILER=x86_64-w64-mingw32-gcc \
-		-DCMAKE_CXX_COMPILER=x86_64-w64-mingw32-g++ \
-		-DCMAKE_RC_COMPILER=x86_64-w64-mingw32-windres \
+		-DCMAKE_SYSTEM_PROCESSOR="$arch" \
+		-DCMAKE_C_COMPILER="$bin/$arch-w64-mingw32-clang" \
+		-DCMAKE_CXX_COMPILER="$bin/$arch-w64-mingw32-clang++" \
+		-DCMAKE_RC_COMPILER="$bin/$arch-w64-mingw32-windres" \
+		-DCMAKE_LINKER_TYPE=LLD \
 		-DCMAKE_CROSSCOMPILING_EMULATOR=wine \
 		-DCMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER \
 		-DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY \
