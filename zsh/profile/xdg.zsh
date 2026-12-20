@@ -20,6 +20,7 @@ export PYTHONUSERBASE="$XDG_DATA_HOME/python"
 export DOCKER_CONFIG="$XDG_CONFIG_HOME/docker"
 export MACHINE_STORAGE_PATH="$XDG_DATA_HOME/docker-machine"
 export WINEPREFIX="$XDG_DATA_HOME/wineprefixes/default"
+export WINEPATH="/usr/lib/llvm/22/aarch64-w64-mingw32/bin"
 
 PATH="$PYTHONUSERBASE/bin:$PATH"
 PATH="$CARGO_HOME/bin:$PATH"
