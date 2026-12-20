@@ -176,9 +176,6 @@ mappings.example_mapping_list = {
 
 |:Lazy
 |Open lazy.nvim ui
-
-|:Mason
-|Open mason.nvim ui
 |===
 
 

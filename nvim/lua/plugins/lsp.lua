@@ -22,26 +22,11 @@ local function configure_lsps()
     root_markers = { ".clangd", "compile_commands.json", ".git" },
   })
   vim.lsp.enable("clangd")
+  vim.lsp.enable("neocmake")
 end
 
 ---@type LazyPluginSpec[]
 local spec = {}
-
-table.insert(spec, {
-  "mason-org/mason.nvim",
-  opts_extend = { "ensure_installed" },
-  opts = {
-    ensure_installed = {
-      "rust-analyzer",
-      "lua-language-server",
-      "bash-language-server",
-      "pyright",
-      "ruff",
-      "jdtls",
-      "mesonlsp",
-    },
-  },
-})
 
 table.insert(spec, {
   "rachartier/tiny-code-action.nvim",
@@ -57,6 +42,7 @@ table.insert(spec, {
 table.insert(spec, {
   "neovim/nvim-lspconfig",
   config = configure_lsps,
+  event = "VeryLazy",
   keys = {
     { "<leader>ld", vim.lsp.buf.definition, desc = "Go to definition" },
     { "<leader>lk", vim.lsp.buf.hover, desc = "Show hover info" },
@@ -83,15 +69,6 @@ table.insert(spec, {
   },
   dependencies = {
     "rachartier/tiny-code-action.nvim",
-  },
-})
-
-table.insert(spec, {
-  "mason-org/mason-lspconfig.nvim",
-  opts = {},
-  dependencies = {
-    "mason-org/mason.nvim",
-    "neovim/nvim-lspconfig",
   },
 })
 

@@ -39,17 +39,4 @@ table.insert(spec, {
   event = "BufWritePre",
 })
 
-table.insert(spec, {
-  "mason-org/mason.nvim",
-  opts_extend = { "ensure_installed" },
-  opts = {
-    ensure_installed = {
-      "clang-format",
-      "stylua",
-      "shfmt",
-      "cmakelang",
-    },
-  },
-})
-
 return spec
